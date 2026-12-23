@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { DashboardStats } from '../components/DashboardStats';
 import { MedicinesTable } from '../components/MedicinesTable';
-import { PageHeader } from '../components/PageHeader';
 import { UrgentAlert } from '../components/UrgentAlert';
 import { REFERENCE_DATE } from '../data/mockMedicines';
 import { fetchMedicinesMock } from '../mocks/medicinesMock';
@@ -64,39 +63,27 @@ export function DashboardPage() {
     (item) => item.status === 'expired' || item.status === 'soon' || item.status === 'out'
   );
 
+  if (isLoading) {
+    return <div className="loading-box">Загрузка...</div>;
+  }
+
+  if (error) {
+    return <div className="error-box">{error}</div>;
+  }
+
   return (
-    <div className="layout">
-      <PageHeader
-        title="Домашняя аптечка"
-        subtitle="Обзор запасов лекарств, остатков и сроков годности"
-        referenceDate={REFERENCE_DATE}
+    <>
+      <DashboardStats
+        totalCount={enrichedItems.length}
+        urgentCount={urgentItems.length}
+        totalQuantity={totalQuantity}
+        freshCount={freshItems.length}
       />
 
-      <main className="main-content">
-        {isLoading && <div className="loading-box">Загрузка...</div>}
+      <UrgentAlert items={urgentItems} statusLabels={STATUS_LABELS} />
 
-        {error && <div className="error-box">{error}</div>}
-
-        {!isLoading && !error && (
-          <>
-            <DashboardStats
-              totalCount={enrichedItems.length}
-              urgentCount={urgentItems.length}
-              totalQuantity={totalQuantity}
-              freshCount={freshItems.length}
-            />
-
-            <UrgentAlert items={urgentItems} statusLabels={STATUS_LABELS} />
-
-            <MedicinesTable items={enrichedItems} statusLabels={STATUS_LABELS} />
-          </>
-        )}
-      </main>
-
-      <footer className="page-footer">
-        Учебный проект «Домашняя аптечка» • Лабораторная работа №2
-      </footer>
-    </div>
+      <MedicinesTable items={enrichedItems} statusLabels={STATUS_LABELS} />
+    </>
   );
 }
 
