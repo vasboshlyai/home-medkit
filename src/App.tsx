@@ -7,6 +7,7 @@ import { MedicineDetailPage } from './pages/MedicineDetailPage';
 import { MedicinesPage } from './pages/MedicinesPage';
 import { NewMedicinePage } from './pages/NewMedicinePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ShoppingListPage } from './pages/ShoppingListPage';
 import './App.css';
 
 export function App() {
@@ -18,6 +19,7 @@ export function App() {
           <Route path="medicines" element={<MedicinesPage />} />
           <Route path="medicines/new" element={<NewMedicinePage />} />
           <Route path="medicines/:id" element={<MedicineDetailPage />} />
+          <Route path="shopping-list" element={<ShoppingListPage />} />
           <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="first-aid-kits" element={<FirstAidKitsPage />} />
           <Route path="*" element={<NotFoundPage />} />
@@ -28,4 +30,3 @@ export function App() {
 }
 
 export default App;
-

@@ -1,8 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { useShoppingList } from '../context/ShoppingListContext';
 import { REFERENCE_DATE } from '../data/mockMedicines';
 import { PageHeader } from './PageHeader';
 
 export function Layout() {
+  const { shoppingIds } = useShoppingList();
+
   return (
     <div className="layout">
       <PageHeader
@@ -20,6 +23,12 @@ export function Layout() {
           className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
         >
           Все препараты
+        </NavLink>
+        <NavLink
+          to="/shopping-list"
+          className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+        >
+          Список покупок ({shoppingIds.length})
         </NavLink>
         <NavLink
           to="/medicines/new"
@@ -46,8 +55,9 @@ export function Layout() {
       </main>
 
       <footer className="page-footer">
-        Учебный проект «Домашняя аптечка» • Лабораторная работа №3 (Навигация)
+        Учебный проект «Домашняя аптечка» • Лабораторная работа №4 (Context и состояние)
       </footer>
     </div>
   );
 }
+

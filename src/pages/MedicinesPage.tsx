@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
+import { MedicineCard } from '../components/MedicineCard';
+import { useShoppingList } from '../context/ShoppingListContext';
 import { mockMedicines } from '../data/mockMedicines';
 
 export function MedicinesPage() {
+  const { shoppingIds, addToShoppingList } = useShoppingList();
+
   return (
     <section className="page-card">
       <div className="page-title-row">
@@ -11,19 +15,20 @@ export function MedicinesPage() {
         </Link>
       </div>
       <p className="page-desc">
-        Полный каталог домашней аптечки с возможностью поиска, фильтрации по категориям и местам
-        хранения. Выберите препарат, чтобы открыть его карточку:
+        Полный каталог домашней аптечки. Добавляйте заканчивающиеся средства в список покупок или
+        открывайте карточку препарата.
       </p>
 
-      <ul className="links-list">
+      <div className="cards-stack">
         {mockMedicines.map((item) => (
-          <li key={item.id}>
-            <Link to={`/medicines/${item.id}`} className="item-link">
-              <strong>{item.name}</strong> — {item.category} ({item.quantity} {item.unit})
-            </Link>
-          </li>
+          <MedicineCard
+            key={item.id}
+            medicine={item}
+            isAdded={shoppingIds.includes(item.id)}
+            onAdd={addToShoppingList}
+          />
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
