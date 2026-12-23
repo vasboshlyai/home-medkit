@@ -9,12 +9,10 @@
 - CSS
 
 ## Структура проекта
-- `src/components/` — переиспользуемые UI-компоненты (`PageHeader`, `DashboardStats`, `UrgentAlert`, `MedicinesTable`)
-- `src/pages/` — компоненты страниц (`DashboardPage`)
-- `src/mocks/` — имитация асинхронных запросов к серверу (`fetchMedicinesMock`)
-- `src/data/` — демонстрационные данные препаратов
-- `src/types/` — TypeScript-типы и интерфейсы предметной области
-- `docs/` — проектная спецификация и отчёты по лабораторным работам
+- `src/data/mockMedicines.ts` — демонстрационные данные препаратов
+- `src/types/medicine.ts` — TypeScript-типы и интерфейсы предметной области
+- `src/App.tsx` — стартовый экран обзора и расчёт статусов
+- `docs/project-spec.md` — спецификация проекта
 
 ## Инструкция по запуску
 
